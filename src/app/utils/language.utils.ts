@@ -15,8 +15,8 @@ export function detectUiLanguage(browserLang: string | undefined): UiLanguage {
   const lower = browserLang?.toLowerCase() ?? '';
   const primary = lower.split(/[-_]/)[0];
   if (primary === 'ja') {
-    // Browsers report Japanese as "ja" / "ja-JP", but the UI code is "jp".
-    return UiLanguage.JP;
+    // Browsers also report Japanese as "ja-JP".
+    return UiLanguage.JA;
   }
   if (primary === 'zh') {
     // Simplified Chinese is not offered, so it falls back to English.
@@ -30,7 +30,9 @@ export function loadLanguage(): UiLanguage | null {
   try {
     const raw = localStorage.getItem(LANGUAGE_KEY);
     const saved = raw ? (JSON.parse(raw) as { uiLanguage?: unknown }) : null;
-    return isUiLanguage(saved?.uiLanguage) ? saved.uiLanguage : null;
+    // Japanese used to be saved as "jp".
+    const language = saved?.uiLanguage === 'jp' ? 'ja' : saved?.uiLanguage;
+    return isUiLanguage(language) ? language : null;
   } catch {
     return null;
   }

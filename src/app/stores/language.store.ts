@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { HTML_LANG, UiLanguage } from '../models/language.models';
+import { UiLanguage } from '../models/language.models';
 import {
   detectUiLanguage,
   loadLanguage,
@@ -40,7 +40,7 @@ export class LanguageStore {
       const language = this.uiLanguage();
       saveLanguage(language);
       this.translate.use(language).subscribe(() => {
-        this.document.documentElement.lang = HTML_LANG[language];
+        this.document.documentElement.lang = language;
         this.document.title = this.translate.instant('meta.title');
         this.document
           .querySelector('meta[name="description"]')

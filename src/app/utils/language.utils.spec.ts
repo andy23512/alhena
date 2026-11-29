@@ -12,8 +12,8 @@ describe('language utils', () => {
 
   describe('detectUiLanguage', () => {
     it('maps browser languages to the UI languages', () => {
-      expect(detectUiLanguage('ja')).toBe(UiLanguage.JP);
-      expect(detectUiLanguage('ja-JP')).toBe(UiLanguage.JP);
+      expect(detectUiLanguage('ja')).toBe(UiLanguage.JA);
+      expect(detectUiLanguage('ja-JP')).toBe(UiLanguage.JA);
       expect(detectUiLanguage('zh-TW')).toBe(UiLanguage.ZH_TW);
       expect(detectUiLanguage('zh-Hant-HK')).toBe(UiLanguage.ZH_TW);
       expect(detectUiLanguage('en-US')).toBe(UiLanguage.EN);
@@ -30,11 +30,17 @@ describe('language utils', () => {
   describe('saved language', () => {
     it('is stored under a key prefixed for this project', () => {
       expect(LANGUAGE_KEY).toBe('alhena-languageSetting');
-      saveLanguage(UiLanguage.JP);
+      saveLanguage(UiLanguage.JA);
       expect(JSON.parse(localStorage.getItem(LANGUAGE_KEY)!)).toEqual({
-        uiLanguage: 'jp',
+        uiLanguage: 'ja',
       });
-      expect(loadLanguage()).toBe(UiLanguage.JP);
+      expect(loadLanguage()).toBe(UiLanguage.JA);
+    });
+
+    it('reads Japanese saved as "jp" (the old code) as "ja"', () => {
+      localStorage.setItem(LANGUAGE_KEY, JSON.stringify({ uiLanguage: 'jp' }));
+
+      expect(loadLanguage()).toBe(UiLanguage.JA);
     });
 
     it('is null when nothing, or something unusable, is saved', () => {

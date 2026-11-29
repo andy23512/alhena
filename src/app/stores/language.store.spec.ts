@@ -27,7 +27,7 @@ describe('LanguageStore', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: BROWSER_LANGUAGE, useValue: 'ja-JP' }],
     });
-    expect(TestBed.inject(LanguageStore).uiLanguage()).toBe(UiLanguage.JP);
+    expect(TestBed.inject(LanguageStore).uiLanguage()).toBe(UiLanguage.JA);
   });
 
   it('switches ngx-translate, <html lang>, the title and the description', () => {
@@ -35,10 +35,10 @@ describe('LanguageStore', () => {
     TestBed.tick();
     expect(document.documentElement.lang).toBe('en');
 
-    store.set(UiLanguage.JP);
+    store.set(UiLanguage.JA);
     TestBed.tick();
     const translate = TestBed.inject(TranslateService);
-    expect(translate.getCurrentLang()).toBe('jp');
+    expect(translate.getCurrentLang()).toBe('ja');
     expect(document.documentElement.lang).toBe('ja');
     expect(document.title).toBe(translate.instant('meta.title'));
     expect(document.title).toContain('レイアウトラベルエディタ');
@@ -50,16 +50,16 @@ describe('LanguageStore', () => {
 
   it('saves the choice under the prefixed key', () => {
     const store = TestBed.inject(LanguageStore);
-    store.set(UiLanguage.JP);
+    store.set(UiLanguage.JA);
     TestBed.tick();
     expect(JSON.parse(localStorage.getItem(LANGUAGE_KEY)!)).toEqual({
-      uiLanguage: 'jp',
+      uiLanguage: 'ja',
     });
   });
 
   it('names the first layer in the language that is in use', () => {
-    localStorage.setItem(LANGUAGE_KEY, JSON.stringify({ uiLanguage: 'jp' }));
-    TestBed.inject(TranslateService).use('jp');
+    localStorage.setItem(LANGUAGE_KEY, JSON.stringify({ uiLanguage: 'ja' }));
+    TestBed.inject(TranslateService).use('ja');
     expect(TestBed.inject(LayerStore).layers()[0].name).toBe('レイヤー 1');
   });
 });
