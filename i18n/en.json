@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "Alhena - An unofficial layout label editor for CharaChorder 3D input devices, including CharaChorder One, CharaChorder Two, CCU and Master Forge",
+    "description": "Alhena is an unofficial layout label editor for CharaChorder 3D input devices (CharaChorder One, CharaChorder Two, CCU and Master Forge). Draw your device layout, label each key with text or an icon, then export/import it as JSON, save it as an image, or print it."
+  },
+  "toolbar": {
+    "exportJson": "Export JSON",
+    "importJson": "Import JSON",
+    "saveImage": "Save Image",
+    "saving": "Saving…",
+    "print": "Print",
+    "multiSelect": "Multi-select",
+    "doneSelecting": "Done selecting",
+    "layer": "Layer",
+    "newLayer": "New layer",
+    "deleteLayer": "Delete layer",
+    "device": "Device",
+    "sourceCode": "Source code on GitHub",
+    "language": "Language"
+  },
+  "selection": {
+    "selected": "{{count}} selected",
+    "selectUnlabeled": "Select unlabeled",
+    "invert": "Invert",
+    "clear": "Clear selection",
+    "color": "Color:",
+    "removeColor": "Remove color",
+    "applyColor": "Apply {{color}}",
+    "dim": "Dim",
+    "undim": "Undim"
+  },
+  "colors": {
+    "periwinkle": "periwinkle",
+    "mint": "mint",
+    "green": "green",
+    "red": "red",
+    "blue": "blue",
+    "yellow": "yellow",
+    "gray": "gray"
+  },
+  "keyDialog": {
+    "title": "Edit key #{{code}}",
+    "text": "Text",
+    "icon": "Icon",
+    "labelText": "Label text",
+    "keyColor": "Key color",
+    "noColor": "No color",
+    "dim": "Dim this key",
+    "clear": "Clear",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "iconPicker": {
+    "search": "Search Material Symbols icons",
+    "placeholder": "e.g. home",
+    "loading": "Loading icons…",
+    "noResults": "No icons found for \"{{query}}\".",
+    "showing": "Showing {{shown}} of {{total}} matches — keep typing to narrow it down."
+  },
+  "messages": {
+    "ok": "OK",
+    "confirmImport": "Importing will replace all current key labels. Continue?",
+    "imported": "Imported {{count}} key label(s).",
+    "importFailed": "Import failed: {{reason}}",
+    "imageExportFailed": "Image export failed: {{reason}}",
+    "newLayerPrompt": "New layer name:",
+    "cannotDeleteOnlyLayer": "Can’t delete the only layer.",
+    "confirmDeleteLayer": "Delete layer \"{{name}}\"? This can't be undone."
+  },
+  "layer": {
+    "defaultName": "Layer {{n}}"
+  },
+  "errors": {
+    "invalidFile": "File is not a valid Alhena layout JSON object.",
+    "unsupportedVersion": "Unsupported layout file version: {{version}}.",
+    "missingLabels": "File is missing a \"labels\" object.",
+    "expectedLabels": "Expected a \"labels\" object.",
+    "invalidPositionCode": "Invalid position code: \"{{key}}\".",
+    "invalidLabel": "Invalid label for position code {{key}}.",
+    "imageLoadFailed": "Failed to load the rendered layout as an image.",
+    "noVisibleSize": "The layout has no visible size to export.",
+    "canvasUnavailable": "2D canvas context is not available for image export.",
+    "pngEncodeFailed": "Failed to encode the layout as a PNG image."
+  }
+}
