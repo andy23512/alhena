@@ -1,26 +1,32 @@
 <div class="flex h-screen w-screen flex-col">
   <div
-    class="flex items-center gap-2 border-b border-[color:var(--mat-sys-outline-variant)] p-2 print:hidden"
+    class="flex flex-wrap items-center gap-2 border-b border-[color:var(--mat-sys-outline-variant)] p-2 print:hidden [&_button[mat-stroked-button]]:whitespace-nowrap [&_button[mat-flat-button]]:whitespace-nowrap"
   >
-    <button mat-stroked-button (click)="onExport()">Export JSON</button>
+    <button mat-stroked-button (click)="onExport()">
+      {{ 'toolbar.exportJson' | translate }}
+    </button>
     <button mat-stroked-button (click)="fileInput.click()">
-      Import JSON
+      {{ 'toolbar.importJson' | translate }}
     </button>
     <button
       mat-stroked-button
       [disabled]="exportingImage()"
       (click)="onSaveImage()"
     >
-      {{ exportingImage() ? 'Saving…' : 'Save Image' }}
+      {{
+        (exportingImage() ? 'toolbar.saving' : 'toolbar.saveImage') | translate
+      }}
     </button>
-    <button mat-stroked-button (click)="onPrint()">Print</button>
+    <button mat-stroked-button (click)="onPrint()">
+      {{ 'toolbar.print' | translate }}
+    </button>
     @if (multiSelect()) {
       <button mat-flat-button (click)="toggleMultiSelect()">
-        Done selecting
+        {{ 'toolbar.doneSelecting' | translate }}
       </button>
     } @else {
       <button mat-stroked-button (click)="toggleMultiSelect()">
-        Multi-select
+        {{ 'toolbar.multiSelect' | translate }}
       </button>
     }
     <input
@@ -31,7 +37,7 @@
       (change)="onImportFileSelected($event)"
     />
     <mat-form-field appearance="outline" [subscriptSizing]="'dynamic'" class="ml-auto w-48">
-      <mat-label>Layer</mat-label>
+      <mat-label>{{ 'toolbar.layer' | translate }}</mat-label>
       <mat-select
         [value]="layerStore.activeLayerId()"
         (valueChange)="layerStore.switchLayer($event)"
@@ -44,21 +50,21 @@
     <button
       mat-icon-button
       (click)="onNewLayer()"
-      aria-label="New layer"
-      matTooltip="New layer"
+      [attr.aria-label]="'toolbar.newLayer' | translate"
+      [matTooltip]="'toolbar.newLayer' | translate"
     >
       <span class="material-symbols-rounded">add</span>
     </button>
     <button
       mat-icon-button
       (click)="onDeleteLayer()"
-      aria-label="Delete layer"
-      matTooltip="Delete layer"
+      [attr.aria-label]="'toolbar.deleteLayer' | translate"
+      [matTooltip]="'toolbar.deleteLayer' | translate"
     >
       <span class="material-symbols-rounded">delete</span>
     </button>
     <mat-form-field appearance="outline" [subscriptSizing]="'dynamic'" class="w-48">
-      <mat-label>Device</mat-label>
+      <mat-label>{{ 'toolbar.device' | translate }}</mat-label>
       <mat-select
         [value]="layerStore.deviceType()"
         (valueChange)="layerStore.setDeviceType($event)"
@@ -75,27 +81,50 @@
       href="https://github.com/andy23512/alhena"
       target="_blank"
       rel="noopener"
-      aria-label="Source code on GitHub"
-      matTooltip="Source code on GitHub"
+      [attr.aria-label]="'toolbar.sourceCode' | translate"
+      [matTooltip]="'toolbar.sourceCode' | translate"
     >
       <span class="material-symbols-rounded">code</span>
     </a>
+    <mat-form-field
+      appearance="outline"
+      [subscriptSizing]="'dynamic'"
+      class="w-36"
+    >
+      <mat-label>{{ 'toolbar.language' | translate }}</mat-label>
+      <mat-select
+        [value]="languageStore.uiLanguage()"
+        (valueChange)="languageStore.set($event)"
+      >
+        @for (language of languages; track language.id) {
+          <mat-option [value]="language.id">{{ language.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
   </div>
   @if (multiSelect()) {
     <div
       class="flex flex-wrap items-center gap-2 border-b border-[color:var(--mat-sys-outline-variant)] p-2 print:hidden"
     >
-      <span class="text-sm">{{ selectedKeys().size }} selected</span>
-      <button mat-button (click)="selectUnlabeled()">Select unlabeled</button>
-      <button mat-button (click)="invertSelection()">Invert</button>
-      <button mat-button (click)="clearSelection()">Clear selection</button>
+      <span class="text-sm">{{
+        'selection.selected' | translate: { count: selectedKeys().size }
+      }}</span>
+      <button mat-button (click)="selectUnlabeled()">
+        {{ 'selection.selectUnlabeled' | translate }}
+      </button>
+      <button mat-button (click)="invertSelection()">
+        {{ 'selection.invert' | translate }}
+      </button>
+      <button mat-button (click)="clearSelection()">
+        {{ 'selection.clear' | translate }}
+      </button>
       <span class="mx-2 h-6 border-l border-[color:var(--mat-sys-outline-variant)]"></span>
-      <span class="text-sm">Color:</span>
+      <span class="text-sm">{{ 'selection.color' | translate }}</span>
       <button
         type="button"
         class="h-7 w-7 rounded-full border-2 border-dashed border-gray-400 text-xs disabled:opacity-40"
-        aria-label="Remove color"
-        matTooltip="Remove color"
+        [attr.aria-label]="'selection.removeColor' | translate"
+        [matTooltip]="'selection.removeColor' | translate"
         [disabled]="selectedKeys().size === 0"
         (click)="applyColor(undefined)"
       >✕</button>
@@ -104,15 +133,22 @@
           type="button"
           class="h-7 w-7 rounded-full border border-gray-400 disabled:opacity-40"
           [style.background-color]="keyColors[name]"
-          [attr.aria-label]="'Apply ' + name"
-          [matTooltip]="name"
+          [attr.aria-label]="
+            'selection.applyColor'
+              | translate: { color: ('colors.' + name | translate) }
+          "
+          [matTooltip]="'colors.' + name | translate"
           [disabled]="selectedKeys().size === 0"
           (click)="applyColor(name)"
         ></button>
       }
       <span class="mx-2 h-6 border-l border-[color:var(--mat-sys-outline-variant)]"></span>
-      <button mat-button [disabled]="selectedKeys().size === 0" (click)="applyDimmed(true)">Dim</button>
-      <button mat-button [disabled]="selectedKeys().size === 0" (click)="applyDimmed(false)">Undim</button>
+      <button mat-button [disabled]="selectedKeys().size === 0" (click)="applyDimmed(true)">
+        {{ 'selection.dim' | translate }}
+      </button>
+      <button mat-button [disabled]="selectedKeys().size === 0" (click)="applyDimmed(false)">
+        {{ 'selection.undim' | translate }}
+      </button>
     </div>
   }
   <div class="min-h-0 flex-1">

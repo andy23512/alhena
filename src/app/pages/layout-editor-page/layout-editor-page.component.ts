@@ -12,6 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LayoutComponent } from '../../components/layout/layout.component';
 import {
   KeyEditDialogComponent,
@@ -29,6 +30,9 @@ import {
   KeyLabel,
 } from '../../models/key-label.models';
 import { LayerStore } from '../../stores/layer.store';
+import { LanguageStore } from '../../stores/language.store';
+import { SUPPORTED_LANGUAGES } from '../../models/language.models';
+import { TranslatableError } from '../../utils/translatable-error';
 import { DEVICE_TYPE_LABELS, DEVICE_TYPES } from '../../models/device.models';
 
 const EXPORT_FILE_NAME = 'alhena-layout.json';
@@ -43,6 +47,7 @@ const EXPORT_IMAGE_FILE_NAME = 'alhena-layout.png';
     MatFormFieldModule,
     MatSelectModule,
     MatTooltipModule,
+    TranslatePipe,
   ],
   templateUrl: './layout-editor-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +55,9 @@ const EXPORT_IMAGE_FILE_NAME = 'alhena-layout.png';
 export class LayoutEditorPageComponent {
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly translate = inject(TranslateService);
+  protected readonly languageStore = inject(LanguageStore);
+  protected readonly languages = SUPPORTED_LANGUAGES;
   protected readonly layerStore = inject(LayerStore);
   protected readonly deviceTypes = DEVICE_TYPES;
   protected readonly deviceTypeLabels = DEVICE_TYPE_LABELS;
@@ -171,8 +179,10 @@ export class LayoutEditorPageComponent {
       URL.revokeObjectURL(url);
     } catch (error: unknown) {
       this.snackBar.open(
-        `Image export failed: ${error instanceof Error ? error.message : String(error)}`,
-        'OK',
+        this.translate.instant('messages.imageExportFailed', {
+          reason: this.describeError(error),
+        }),
+        this.translate.instant('messages.ok'),
         { duration: 5000 },
       );
     } finally {
@@ -196,9 +206,7 @@ export class LayoutEditorPageComponent {
       Object.keys(this.layerStore.labels()).length > 0;
     if (
       hasExistingLabels &&
-      !window.confirm(
-        'Importing will replace all current key labels. Continue?',
-      )
+      !window.confirm(this.translate.instant('messages.confirmImport'))
     ) {
       return;
     }
@@ -208,24 +216,38 @@ export class LayoutEditorPageComponent {
         const labels = parseLayoutExportFile(JSON.parse(text));
         this.layerStore.loadLabels(labels);
         this.snackBar.open(
-          `Imported ${Object.keys(labels).length} key label(s).`,
-          'OK',
+          this.translate.instant('messages.imported', {
+            count: Object.keys(labels).length,
+          }),
+          this.translate.instant('messages.ok'),
           { duration: 3000 },
         );
       })
       .catch((error: unknown) => {
         this.snackBar.open(
-          `Import failed: ${error instanceof Error ? error.message : String(error)}`,
-          'OK',
+          this.translate.instant('messages.importFailed', {
+            reason: this.describeError(error),
+          }),
+          this.translate.instant('messages.ok'),
           { duration: 5000 },
         );
       });
   }
 
+  /** The error text in the current language; other errors keep their own message. */
+  private describeError(error: unknown): string {
+    if (error instanceof TranslatableError) {
+      return this.translate.instant(error.key, error.params);
+    }
+    return error instanceof Error ? error.message : String(error);
+  }
+
   onNewLayer() {
     const name = window.prompt(
-      'New layer name:',
-      `Layer ${this.layerStore.layers().length + 1}`,
+      this.translate.instant('messages.newLayerPrompt'),
+      this.translate.instant('layer.defaultName', {
+        n: this.layerStore.layers().length + 1,
+      }),
     );
     if (!name) {
       return;
@@ -236,13 +258,19 @@ export class LayoutEditorPageComponent {
   onDeleteLayer() {
     const layer = this.layerStore.activeLayer();
     if (this.layerStore.layers().length <= 1) {
-      this.snackBar.open('Can’t delete the only layer.', 'OK', {
-        duration: 3000,
-      });
+      this.snackBar.open(
+        this.translate.instant('messages.cannotDeleteOnlyLayer'),
+        this.translate.instant('messages.ok'),
+        { duration: 3000 },
+      );
       return;
     }
     if (
-      !window.confirm(`Delete layer "${layer.name}"? This can't be undone.`)
+      !window.confirm(
+        this.translate.instant('messages.confirmDeleteLayer', {
+          name: layer.name,
+        }),
+      )
     ) {
       return;
     }

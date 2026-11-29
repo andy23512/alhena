@@ -1,16 +1,22 @@
-<h2 mat-dialog-title>Edit key #{{ data.positionCode }}</h2>
+<h2 mat-dialog-title>
+  {{ 'keyDialog.title' | translate: { code: data.positionCode } }}
+</h2>
 <mat-dialog-content class="flex flex-col gap-4 pt-2">
   <mat-button-toggle-group
     [value]="type()"
     (change)="type.set($event.value)"
   >
-    <mat-button-toggle [value]="KeyLabelType.Text">Text</mat-button-toggle>
-    <mat-button-toggle [value]="KeyLabelType.Icon">Icon</mat-button-toggle>
+    <mat-button-toggle [value]="KeyLabelType.Text">{{
+      'keyDialog.text' | translate
+    }}</mat-button-toggle>
+    <mat-button-toggle [value]="KeyLabelType.Icon">{{
+      'keyDialog.icon' | translate
+    }}</mat-button-toggle>
   </mat-button-toggle-group>
 
   @if (type() === KeyLabelType.Text) {
     <mat-form-field appearance="outline" class="w-full">
-      <mat-label>Label text</mat-label>
+      <mat-label>{{ 'keyDialog.labelText' | translate }}</mat-label>
       <input
         matInput
         [value]="value()"
@@ -31,13 +37,15 @@
   }
 
   <div class="flex flex-col gap-2">
-    <span class="text-sm text-[color:var(--mat-sys-on-surface-variant)]">Key color</span>
+    <span class="text-sm text-[color:var(--mat-sys-on-surface-variant)]">{{
+      'keyDialog.keyColor' | translate
+    }}</span>
     <div class="flex flex-wrap gap-2">
       <button
         type="button"
         class="h-8 w-8 rounded-full border-2 border-dashed border-gray-400 text-xs"
         [class.ring-2]="!color()"
-        aria-label="No color"
+        [attr.aria-label]="'keyDialog.noColor' | translate"
         (click)="color.set(undefined)"
       >✕</button>
       @for (name of keyColorNames; track name) {
@@ -46,18 +54,24 @@
           class="h-8 w-8 rounded-full border border-gray-400"
           [class.ring-2]="color() === name"
           [style.background-color]="keyColors[name]"
-          [attr.aria-label]="name"
+          [attr.aria-label]="'colors.' + name | translate"
           (click)="color.set(name)"
         ></button>
       }
     </div>
   </div>
   <mat-checkbox [checked]="dimmed()" (change)="dimmed.set($event.checked)">
-    Dim this key
+    {{ 'keyDialog.dim' | translate }}
   </mat-checkbox>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button (click)="clear()">Clear</button>
-  <button mat-button (click)="cancel()">Cancel</button>
-  <button mat-flat-button color="primary" (click)="save()">Save</button>
+  <button mat-button (click)="clear()">{{
+    'keyDialog.clear' | translate
+  }}</button>
+  <button mat-button (click)="cancel()">{{
+    'keyDialog.cancel' | translate
+  }}</button>
+  <button mat-flat-button color="primary" (click)="save()">
+    {{ 'keyDialog.save' | translate }}
+  </button>
 </mat-dialog-actions>

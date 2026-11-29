@@ -1,4 +1,5 @@
-import { Injectable, computed, effect, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { DeviceType, hasThumb3Switch } from '../models/device.models';
 import { KeyColor, KeyLabel, KeyLabelType } from '../models/key-label.models';
 import { Layer, createLayer } from '../models/layer.models';
@@ -26,7 +27,11 @@ import {
  */
 @Injectable({ providedIn: 'root' })
 export class LayerStore {
-  readonly layers = signal<Layer[]>(loadLayers());
+  private readonly translate = inject(TranslateService);
+
+  readonly layers = signal<Layer[]>(
+    loadLayers(this.translate.instant('layer.defaultName', { n: 1 })),
+  );
   readonly activeLayerId = signal<string>(
     resolveActiveId(loadActiveLayerId(), this.layers()),
   );

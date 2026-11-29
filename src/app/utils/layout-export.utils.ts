@@ -1,4 +1,5 @@
 import { KeyLabel, KeyLabelType, isKeyColor } from '../models/key-label.models';
+import { TranslatableError } from './translatable-error';
 import {
   LAYOUT_EXPORT_VERSION,
   LayoutExportFile,
@@ -17,16 +18,24 @@ export function serializeLayout(
  */
 export function parseLayoutExportFile(data: unknown): Record<number, KeyLabel> {
   if (!data || typeof data !== 'object') {
-    throw new Error('File is not a valid Alhena layout JSON object.');
+    throw new TranslatableError(
+      'File is not a valid Alhena layout JSON object.',
+      'errors.invalidFile',
+    );
   }
   const { version, labels } = data as Record<string, unknown>;
   if (version !== LAYOUT_EXPORT_VERSION) {
-    throw new Error(
+    throw new TranslatableError(
       `Unsupported layout file version: ${JSON.stringify(version)}.`,
+      'errors.unsupportedVersion',
+      { version: JSON.stringify(version) },
     );
   }
   if (!labels || typeof labels !== 'object') {
-    throw new Error('File is missing a "labels" object.');
+    throw new TranslatableError(
+      'File is missing a "labels" object.',
+      'errors.missingLabels',
+    );
   }
   return parseLabels(labels);
 }
@@ -39,7 +48,10 @@ export function parseLayoutExportFile(data: unknown): Record<number, KeyLabel> {
  */
 export function parseLabels(data: unknown): Record<number, KeyLabel> {
   if (!data || typeof data !== 'object') {
-    throw new Error('Expected a "labels" object.');
+    throw new TranslatableError(
+      'Expected a "labels" object.',
+      'errors.expectedLabels',
+    );
   }
   const result: Record<number, KeyLabel> = {};
   for (const [key, value] of Object.entries(data)) {
@@ -50,10 +62,18 @@ export function parseLabels(data: unknown): Record<number, KeyLabel> {
       positionCode < 0 ||
       positionCode > 89
     ) {
-      throw new Error(`Invalid position code: "${key}".`);
+      throw new TranslatableError(
+        `Invalid position code: "${key}".`,
+        'errors.invalidPositionCode',
+        { key },
+      );
     }
     if (!isKeyLabel(value)) {
-      throw new Error(`Invalid label for position code ${key}.`);
+      throw new TranslatableError(
+        `Invalid label for position code ${key}.`,
+        'errors.invalidLabel',
+        { key },
+      );
     }
     result[positionCode] = value;
   }

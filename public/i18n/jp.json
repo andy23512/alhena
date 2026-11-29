@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "Alhena - CharaChorder 3D 入力デバイス（CharaChorder One、CharaChorder Two、CCU、Master Forge）向けの非公式レイアウトラベルエディタ",
+    "description": "Alhena は、CharaChorder 3D 入力デバイス（CharaChorder One、CharaChorder Two、CCU、Master Forge）向けの非公式レイアウトラベルエディタです。デバイスのレイアウトを描き、各キーにテキストやアイコンのラベルを付けて、JSON としてエクスポート／インポートしたり、画像として保存したり、印刷したりできます。"
+  },
+  "toolbar": {
+    "exportJson": "JSON をエクスポート",
+    "importJson": "JSON をインポート",
+    "saveImage": "画像を保存",
+    "saving": "保存中…",
+    "print": "印刷",
+    "multiSelect": "複数選択",
+    "doneSelecting": "選択を完了",
+    "layer": "レイヤー",
+    "newLayer": "新しいレイヤー",
+    "deleteLayer": "レイヤーを削除",
+    "device": "デバイス",
+    "sourceCode": "GitHub のソースコード",
+    "language": "言語"
+  },
+  "selection": {
+    "selected": "{{count}} 件選択中",
+    "selectUnlabeled": "ラベルなしを選択",
+    "invert": "選択を反転",
+    "clear": "選択を解除",
+    "color": "色：",
+    "removeColor": "色を外す",
+    "applyColor": "{{color}}を適用",
+    "dim": "淡色表示",
+    "undim": "淡色表示を解除"
+  },
+  "colors": {
+    "periwinkle": "青紫",
+    "mint": "ミント",
+    "green": "緑",
+    "red": "赤",
+    "blue": "青",
+    "yellow": "黄",
+    "gray": "グレー"
+  },
+  "keyDialog": {
+    "title": "キー #{{code}} を編集",
+    "text": "テキスト",
+    "icon": "アイコン",
+    "labelText": "ラベルのテキスト",
+    "keyColor": "キーの色",
+    "noColor": "色なし",
+    "dim": "このキーを淡色表示",
+    "clear": "クリア",
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "iconPicker": {
+    "search": "Material Symbols のアイコンを検索",
+    "placeholder": "例：home",
+    "loading": "アイコンを読み込み中…",
+    "noResults": "「{{query}}」に一致するアイコンはありません。",
+    "showing": "{{total}} 件中 {{shown}} 件を表示しています。さらに入力して絞り込んでください。"
+  },
+  "messages": {
+    "ok": "OK",
+    "confirmImport": "インポートすると、現在のキーラベルがすべて置き換えられます。続行しますか？",
+    "imported": "キーラベルを {{count}} 件インポートしました。",
+    "importFailed": "インポートに失敗しました：{{reason}}",
+    "imageExportFailed": "画像のエクスポートに失敗しました：{{reason}}",
+    "newLayerPrompt": "新しいレイヤーの名前：",
+    "cannotDeleteOnlyLayer": "唯一のレイヤーは削除できません。",
+    "confirmDeleteLayer": "レイヤー「{{name}}」を削除しますか？この操作は元に戻せません。"
+  },
+  "layer": {
+    "defaultName": "レイヤー {{n}}"
+  },
+  "errors": {
+    "invalidFile": "このファイルは有効な Alhena レイアウトの JSON オブジェクトではありません。",
+    "unsupportedVersion": "サポートされていないレイアウトファイルのバージョンです：{{version}}。",
+    "missingLabels": "ファイルに \"labels\" オブジェクトがありません。",
+    "expectedLabels": "\"labels\" オブジェクトが必要です。",
+    "invalidPositionCode": "無効な位置コード：\"{{key}}\"。",
+    "invalidLabel": "位置コード {{key}} のラベルが無効です。",
+    "imageLoadFailed": "描画したレイアウトを画像として読み込めませんでした。",
+    "noVisibleSize": "レイアウトにエクスポートできる表示サイズがありません。",
+    "canvasUnavailable": "2D canvas を利用できないため、画像をエクスポートできません。",
+    "pngEncodeFailed": "レイアウトを PNG 画像にエンコードできませんでした。"
+  }
+}

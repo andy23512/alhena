@@ -11,6 +11,7 @@ import {
   KeyEditDialogComponent,
   KeyEditDialogData,
 } from './key-edit-dialog.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 describe('KeyEditDialogComponent', () => {
   let close: jasmine.Spy;
@@ -20,6 +21,7 @@ describe('KeyEditDialogComponent', () => {
     close = jasmine.createSpy('close');
     TestBed.configureTestingModule({
       providers: [
+        provideTestTranslate(),
         { provide: MatDialogRef, useValue: { close } },
         {
           provide: MAT_DIALOG_DATA,

@@ -1,16 +1,16 @@
 <mat-form-field appearance="outline" class="w-full">
-  <mat-label>Search Material Symbols icons</mat-label>
+  <mat-label>{{ 'iconPicker.search' | translate }}</mat-label>
   <input
     matInput
     [value]="query()"
     (input)="onQueryInput($event)"
-    placeholder="e.g. home"
+    [placeholder]="'iconPicker.placeholder' | translate"
   />
 </mat-form-field>
 
 @if (loading()) {
   <p class="text-sm text-[color:var(--mat-sys-on-surface-variant)]">
-    Loading icons…
+    {{ 'iconPicker.loading' | translate }}
   </p>
 } @else {
   <div class="grid max-h-48 grid-cols-6 gap-1 overflow-y-auto">
@@ -30,12 +30,15 @@
   </div>
   @if (matches().length === 0) {
     <p class="text-xs text-[color:var(--mat-sys-on-surface-variant)]">
-      No icons found for "{{ query() }}".
+      {{ 'iconPicker.noResults' | translate: { query: query() } }}
     </p>
   } @else if (matches().length > visibleMatches().length) {
     <p class="text-xs text-[color:var(--mat-sys-on-surface-variant)]">
-      Showing {{ visibleMatches().length }} of {{ matches().length }} matches
-      — keep typing to narrow it down.
+      {{
+        'iconPicker.showing'
+          | translate
+            : { shown: visibleMatches().length, total: matches().length }
+      }}
     </p>
   }
 }

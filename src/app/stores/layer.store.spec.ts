@@ -9,6 +9,7 @@ import {
   saveLayers,
 } from '../utils/layer-storage.utils';
 import { LayerStore } from './layer.store';
+import { provideTestTranslate } from '../testing/translate-testing';
 
 const text = (value: string, extra: Partial<KeyLabel> = {}): KeyLabel => ({
   type: KeyLabelType.Text,
@@ -22,6 +23,7 @@ describe('LayerStore', () => {
 
   function create() {
     TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideTestTranslate()] });
     const store = TestBed.inject(LayerStore);
     TestBed.tick();
     return store;

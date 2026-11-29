@@ -14,6 +14,7 @@ import {
 } from '../../models/key-label.models';
 import { LayerStore } from '../../stores/layer.store';
 import { LayoutEditorPageComponent } from './layout-editor-page.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 const text = (value: string, extra: Partial<KeyLabel> = {}): KeyLabel => ({
   type: KeyLabelType.Text,
@@ -35,6 +36,7 @@ describe('LayoutEditorPageComponent', () => {
     snack = jasmine.createSpy('open');
     TestBed.configureTestingModule({
       providers: [
+        provideTestTranslate(),
         provideNoopAnimations(),
         {
           provide: MatDialog,

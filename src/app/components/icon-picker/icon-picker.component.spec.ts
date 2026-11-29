@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MATERIAL_SYMBOLS_ICON_NAMES } from '../../data/material-symbols-icon-names';
 import { IconPickerComponent } from './icon-picker.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 @Component({
   imports: [IconPickerComponent],
@@ -14,6 +15,10 @@ class HostComponent {
 describe('IconPickerComponent', () => {
   let fixture: ComponentFixture<HostComponent>;
   let host: HostComponent;
+
+  beforeEach(() =>
+    TestBed.configureTestingModule({ providers: [provideTestTranslate()] }),
+  );
 
   async function create(initial = '') {
     fixture = TestBed.createComponent(HostComponent);

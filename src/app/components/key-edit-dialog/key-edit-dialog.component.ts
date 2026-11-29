@@ -10,6 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { IconPickerComponent } from '../icon-picker/icon-picker.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   KEY_COLORS,
   KEY_COLOR_NAMES,
@@ -40,6 +41,7 @@ export type KeyEditDialogResult = KeyLabel | null | undefined;
     MatButtonModule,
     MatCheckboxModule,
     IconPickerComponent,
+    TranslatePipe,
   ],
   templateUrl: './key-edit-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

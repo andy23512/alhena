@@ -4,12 +4,17 @@ import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { appRoutes } from './app.routes';
 import { LayoutEditorPageComponent } from './pages/layout-editor-page/layout-editor-page.component';
+import { provideTestTranslate } from './testing/translate-testing';
 
 describe('App', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideRouter(appRoutes), provideNoopAnimations()],
+      providers: [
+        provideTestTranslate(),
+        provideRouter(appRoutes),
+        provideNoopAnimations(),
+      ],
     });
   });
   afterAll(() => localStorage.clear());

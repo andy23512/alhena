@@ -15,7 +15,8 @@ const LAYERS_VERSION = 1;
 // nothing's in LAYERS_KEY yet, so existing users don't lose work.
 const LEGACY_LABELS_KEY = 'alhena-labels';
 
-export function loadLayers(): Layer[] {
+/** `defaultName` names the layer created when nothing is saved (it is shown in the UI language). */
+export function loadLayers(defaultName = 'Layer 1'): Layer[] {
   try {
     const raw = localStorage.getItem(LAYERS_KEY);
     if (raw) {
@@ -24,18 +25,18 @@ export function loadLayers(): Layer[] {
         return layers;
       }
     } else {
-      const migrated = migrateLegacyLabels();
+      const migrated = migrateLegacyLabels(defaultName);
       if (migrated) {
         return [migrated];
       }
     }
-    return [createLayer('Layer 1')];
+    return [createLayer(defaultName)];
   } catch {
-    return [createLayer('Layer 1')];
+    return [createLayer(defaultName)];
   }
 }
 
-function migrateLegacyLabels(): Layer | null {
+function migrateLegacyLabels(defaultName: string): Layer | null {
   try {
     const raw = localStorage.getItem(LEGACY_LABELS_KEY);
     if (!raw) {
@@ -45,7 +46,7 @@ function migrateLegacyLabels(): Layer | null {
     if (Object.keys(labels).length === 0) {
       return null;
     }
-    const layer = createLayer('Layer 1');
+    const layer = createLayer(defaultName);
     return { ...layer, labels };
   } catch {
     return null;

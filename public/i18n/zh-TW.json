@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "Alhena - CharaChorder 3D 輸入裝置（包含 CharaChorder One、CharaChorder Two、CCU 和 Master Forge）的非官方佈局標籤編輯器",
+    "description": "Alhena 是 CharaChorder 3D 輸入裝置（CharaChorder One、CharaChorder Two、CCU 和 Master Forge）的非官方佈局標籤編輯器。你可以畫出裝置的佈局，用文字或圖示標示每個按鍵，再匯出／匯入成 JSON、存成圖片或列印。"
+  },
+  "toolbar": {
+    "exportJson": "匯出 JSON",
+    "importJson": "匯入 JSON",
+    "saveImage": "儲存圖片",
+    "saving": "儲存中…",
+    "print": "列印",
+    "multiSelect": "多選",
+    "doneSelecting": "完成選取",
+    "layer": "層",
+    "newLayer": "新增層",
+    "deleteLayer": "刪除層",
+    "device": "裝置",
+    "sourceCode": "GitHub 上的原始碼",
+    "language": "語言"
+  },
+  "selection": {
+    "selected": "已選取 {{count}} 個",
+    "selectUnlabeled": "選取沒有標籤的按鍵",
+    "invert": "反向選取",
+    "clear": "清除選取",
+    "color": "顏色：",
+    "removeColor": "移除顏色",
+    "applyColor": "套用{{color}}",
+    "dim": "淡化",
+    "undim": "取消淡化"
+  },
+  "colors": {
+    "periwinkle": "藍紫色",
+    "mint": "薄荷綠",
+    "green": "綠色",
+    "red": "紅色",
+    "blue": "藍色",
+    "yellow": "黃色",
+    "gray": "灰色"
+  },
+  "keyDialog": {
+    "title": "編輯按鍵 #{{code}}",
+    "text": "文字",
+    "icon": "圖示",
+    "labelText": "標籤文字",
+    "keyColor": "按鍵顏色",
+    "noColor": "無顏色",
+    "dim": "淡化這個按鍵",
+    "clear": "清除",
+    "cancel": "取消",
+    "save": "儲存"
+  },
+  "iconPicker": {
+    "search": "搜尋 Material Symbols 圖示",
+    "placeholder": "例如 home",
+    "loading": "正在載入圖示…",
+    "noResults": "找不到符合「{{query}}」的圖示。",
+    "showing": "顯示 {{total}} 個符合項目中的 {{shown}} 個，請繼續輸入以縮小範圍。"
+  },
+  "messages": {
+    "ok": "確定",
+    "confirmImport": "匯入會取代目前所有的按鍵標籤，要繼續嗎？",
+    "imported": "已匯入 {{count}} 個按鍵標籤。",
+    "importFailed": "匯入失敗：{{reason}}",
+    "imageExportFailed": "圖片匯出失敗：{{reason}}",
+    "newLayerPrompt": "新層的名稱：",
+    "cannotDeleteOnlyLayer": "無法刪除唯一的一層。",
+    "confirmDeleteLayer": "要刪除層「{{name}}」嗎？此動作無法復原。"
+  },
+  "layer": {
+    "defaultName": "層 {{n}}"
+  },
+  "errors": {
+    "invalidFile": "這個檔案不是有效的 Alhena 佈局 JSON 物件。",
+    "unsupportedVersion": "不支援的佈局檔案版本：{{version}}。",
+    "missingLabels": "檔案缺少 \"labels\" 物件。",
+    "expectedLabels": "應為 \"labels\" 物件。",
+    "invalidPositionCode": "無效的位置代碼：\"{{key}}\"。",
+    "invalidLabel": "位置代碼 {{key}} 的標籤無效。",
+    "imageLoadFailed": "無法將繪製好的佈局載入為圖片。",
+    "noVisibleSize": "佈局沒有可匯出的可見大小。",
+    "canvasUnavailable": "無法使用 2D canvas，因此無法匯出圖片。",
+    "pngEncodeFailed": "無法將佈局編碼為 PNG 圖片。"
+  }
+}

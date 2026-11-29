@@ -8,6 +8,7 @@
 // (see font-embed.utils.ts) so icon labels still render as glyphs rather
 // than their raw ligature text.
 
+import { TranslatableError } from './translatable-error';
 import { getMaterialSymbolsFontDataUrl } from './font-embed.utils';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -70,7 +71,12 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     const image = new Image();
     image.onload = () => resolve(image);
     image.onerror = () =>
-      reject(new Error('Failed to load the rendered layout as an image.'));
+      reject(
+        new TranslatableError(
+          'Failed to load the rendered layout as an image.',
+          'errors.imageLoadFailed',
+        ),
+      );
     image.src = src;
   });
 }
@@ -91,7 +97,10 @@ export async function exportSvgAsPngBlob(
   const width = viewBox?.width || svg.clientWidth;
   const height = viewBox?.height || svg.clientHeight;
   if (!width || !height) {
-    throw new Error('The layout has no visible size to export.');
+    throw new TranslatableError(
+      'The layout has no visible size to export.',
+      'errors.noVisibleSize',
+    );
   }
 
   const clone = svg.cloneNode(true) as SVGSVGElement;
@@ -122,7 +131,10 @@ export async function exportSvgAsPngBlob(
     canvas.height = Math.round(height * scale);
     const ctx = canvas.getContext('2d');
     if (!ctx) {
-      throw new Error('2D canvas context is not available for image export.');
+      throw new TranslatableError(
+        '2D canvas context is not available for image export.',
+        'errors.canvasUnavailable',
+      );
     }
     ctx.fillStyle = backgroundColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -133,7 +145,12 @@ export async function exportSvgAsPngBlob(
         if (blob) {
           resolve(blob);
         } else {
-          reject(new Error('Failed to encode the layout as a PNG image.'));
+          reject(
+            new TranslatableError(
+              'Failed to encode the layout as a PNG image.',
+              'errors.pngEncodeFailed',
+            ),
+          );
         }
       }, 'image/png');
     });

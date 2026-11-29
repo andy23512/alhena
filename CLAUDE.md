@@ -34,6 +34,8 @@ An unofficial layout label editor for CharaChorder 3D input devices (CharaChorde
 - Tailwind CSS + Angular Material (M3 `mat.theme()`, see `src/styles.scss`) + SCSS
 - Package manager: **Yarn** (Yarn Berry config in `.yarnrc.yml`, `nodeLinker: node-modules`)
 - No state management library yet (component-local Signals are enough for now); add `@ngrx/signals` only if/when state sharing across routes actually requires it
+- `@ngx-translate/core` + `@ngx-translate/http-loader` (v17) for i18n (English, Traditional Chinese, Japanese)
+- Tests: Karma + Jasmine, run in headless Chrome (`browsers: ChromeHeadless` in `project.json`)
 - ESLint (flat config, `@nx/eslint-plugin` + `angular-eslint`) — unlike `alnitak`, this project does have lint configured
 
 ## Key commands
@@ -42,10 +44,10 @@ An unofficial layout label editor for CharaChorder 3D input devices (CharaChorde
 - Dev server: `yarn start` (nx serve)
 - Build: `yarn build` (nx build, defaults to production configuration)
 - Watch build (dev config): `yarn watch`
+- Test: `yarn test` (nx test, Karma + Jasmine in ChromeHeadless)
 - Lint: `npx nx lint alhena`
 - Deploy (CI only, via `nx deploy` / `angular-cli-ghpages`): pushes `dist/alhena/browser` to GitHub Pages under base href `/alhena/`
 
-There is no unit test runner configured yet (generated with `--unitTestRunner=none`); add Vitest via Nx generator when tests are needed.
 
 ## Architecture notes
 
@@ -57,6 +59,17 @@ There is no unit test runner configured yet (generated with `--unitTestRunner=no
 - Key labels auto-fit their available space (`src/app/utils/text-fit.utils.ts`): auto-wrap, then shrink font-size step by step down to a minimum readable size, then truncate with `…` if it still doesn't fit. Uses canvas `measureText` (not hover tooltips), so the result is the same in exported images/print as on screen. `SwitchComponent`/`SwitchSectorComponent` compute the actual available label area from the device geometry (inscribed square for the center circle, inner-radius chord × radial band for sectors) and pass it to `KeyLabelComponent` as `maxWidth`/`maxHeight`
 - The selected `DeviceType` (`src/app/models/device.models.ts`: CharaChorder One/Two/CCU/Master Forge) lives on the active layer (`LayerStore.deviceType`), with a `showThumb3Switch` computed alongside it — only the Master Forge lacks the 3rd thumb switch, the other three have it. The layout editor page resolves this and passes it into `<app-layout showThumb3Switch>`; `LayoutComponent` itself stays decoupled from device selection
 - Image export (`src/app/utils/svg-export.utils.ts`, exposed via `LayoutComponent.getSvgElement()` + the "Save Image" toolbar button) rasterizes the layout's `<svg>` to a PNG by cloning it, baking every element's computed style into inline `style` attributes, and inlining the Material Symbols font as a base64 `@font-face` (`src/app/utils/font-embed.utils.ts`) — all needed because an `<img>`-rendered SVG is an isolated document with no access to the page's external stylesheets/web fonts
+
+## i18n
+
+- The UI is available in English (`en`), Traditional Chinese (`zh-TW`) and Japanese (`jp`; shown as `ja` in `<html lang>`, see `HTML_LANG` in `src/app/models/language.models.ts`). All texts live in `public/i18n/{en,zh-TW,jp}.json` (sections: `meta`, `toolbar`, `selection`, `colors`, `keyDialog`, `iconPicker`, `messages`, `layer`, `errors`), loaded over HTTP from `./i18n/` (so the files are copied from `public/` with the other assets). Templates use the `translate` pipe; TypeScript uses `TranslateService.instant`.
+- `LanguageStore` (`src/app/stores/language.store.ts`) holds `uiLanguage`: the saved choice, or else the browser language (`detectUiLanguage` in `src/app/utils/language.utils.ts`: `ja*` → `jp`, `zh-TW`/`zh-Hant`/`zh-HK` → `zh-TW`, `zh-CN`/`zh-Hans` and anything else → `en`). An effect calls `translate.use`, sets `<html lang>`, `document.title` and the meta description (from `meta.title` / `meta.description`), and saves the choice to `localStorage` under `alhena-languageSetting`. localStorage is shared by every project on `andy23512.github.io`, so keep keys prefixed with `alhena-`.
+- `app.config.ts` waits for the first translation file in `provideAppInitializer`, so nothing renders in the wrong language and `LayerStore` can name the first layer (`layer.defaultName`) in the current language. Layer names are user data: once saved they do not change with the language.
+- Errors thrown by `layout-export.utils.ts` and `svg-export.utils.ts` are `TranslatableError`s (`src/app/utils/translatable-error.ts`): the English `message` is kept (logs, tests) and `key` + `params` point at `errors.*`. `LayoutEditorPageComponent.describeError` shows them in the current language; any other error shows its own message.
+- Device names (`DEVICE_TYPE_LABELS`), the export file names and `<head>` tags other than title/description (`og:*`, keywords) stay English.
+- Adding a text: add the key to all three JSON files (`src/app/i18n.spec.ts` fails when keys or `{{placeholders}}` differ, or when `zh-TW` contains Simplified Chinese). `zh-TW` must use Traditional Chinese with Taiwan wording. In the blog and here, "layer" is 層 (zh-TW) / レイヤー (jp).
+- Tests get the real texts through `provideTestTranslate()` (`src/app/testing/translate-testing.ts`, excluded from the app build in `tsconfig.app.json`). It fixes the browser language to `en-US` through the `BROWSER_LANGUAGE` token, so tests do not depend on the machine's language; provide `BROWSER_LANGUAGE` after it to test another one.
+- The toolbar wraps onto more than one row when the window is narrow (`flex-wrap`), because the Japanese and Chinese labels are longer than the English ones.
 
 ## Gotchas / conventions
 

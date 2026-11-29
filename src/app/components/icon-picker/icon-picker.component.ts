@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { TranslatePipe } from '@ngx-translate/core';
 
 const MAX_RESULTS = 60;
 
@@ -18,7 +19,7 @@ const MAX_RESULTS = 60;
 @Component({
   selector: 'app-icon-picker',
   standalone: true,
-  imports: [MatFormFieldModule, MatInputModule],
+  imports: [MatFormFieldModule, MatInputModule, TranslatePipe],
   templateUrl: './icon-picker.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
