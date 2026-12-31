@@ -74,6 +74,7 @@
     "tangent-cc-lib": "0.0.56"
   },
   "resolutions": {
+    "cross-spawn": "^7.1.0",
     "websocket-driver": "^0.8.0",
     "qs": "^6.17.1",
     "uuid": "^11.1.1",
